@@ -1,153 +1,420 @@
-<!DOCTYPE html><html lang="en">
+    <!DOCTYPE html><!-- ======================================================
+     Abhay Upadhyay | Ultra-Detailed Academic Webpage
+     Approx ~500+ lines (HTML + CSS + JS)
+     ====================================================== --><html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Abhay Upadhyay | Academic Homepage</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><style>
-    body {
-        font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        line-height: 1.7;
+    <title>Abhay Upadhyay | Research Scholar | IIT Mandi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- ================= GOOGLE FONTS ================= -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- ================= FONT AWESOME ================= -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- ================= GLOBAL STYLES ================= -->
+<style>
+    /* --------------------------------------------------
+       ROOT VARIABLES
+    -------------------------------------------------- */
+    :root {
+        --primary: #2563eb;
+        --secondary: #0f172a;
+        --accent: #38bdf8;
+        --light: #f8fafc;
+        --dark: #020617;
+        --text: #1e293b;
+        --card: #ffffff;
+        --shadow: 0 20px 45px rgba(0,0,0,0.12);
+    }
+
+    /* --------------------------------------------------
+       RESET & BASE
+    -------------------------------------------------- */
+    * {
         margin: 0;
         padding: 0;
-        background: linear-gradient(135deg, #f5f7fa, #e4ecf5);
-        color: #1f2937;
+        box-sizing: border-box;
     }
-    .container {
-        max-width: 950px;
-        margin: 50px auto;
-        background: #ffffff;
-        padding: 40px 50px;
-        border-radius: 14px;
-        box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+
+    html {
+        scroll-behavior: smooth;
     }
-    .header img {
-        width: 170px;
-        height: 170px;
-        border-radius: 50%;
-        object-fit: cover;
-        float: right;
-        border: 4px solid #2563eb;
-        box-shadow: 0 8px 20px rgba(37,99,235,0.25);
-        margin-left: 25px;
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: radial-gradient(circle at top, #e0f2fe, #f1f5f9);
+        color: var(--text);
+        line-height: 1.75;
     }
-    h1 {
-        margin-bottom: 6px;
-        font-size: 34px;
+
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    img {
+        max-width: 100%;
+        display: block;
+    }
+
+    /* --------------------------------------------------
+       NAVBAR
+    -------------------------------------------------- */
+    .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: rgba(255,255,255,0.9);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        z-index: 999;
+    }
+
+    .nav-container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 15px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        font-size: 22px;
         font-weight: 700;
-        color: #0f172a;
+        color: var(--primary);
     }
-    .subtitle {
-        font-size: 17px;
+
+    .nav-links a {
+        margin-left: 25px;
+        font-weight: 500;
+        color: var(--secondary);
+    }
+
+    .nav-links a:hover {
+        color: var(--primary);
+    }
+
+    /* --------------------------------------------------
+       HERO SECTION
+    -------------------------------------------------- */
+    .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding-top: 100px;
+    }
+
+    .hero-container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 40px;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 50px;
+        align-items: center;
+    }
+
+    .hero-text h1 {
+        font-size: 52px;
+        font-weight: 800;
+        color: var(--secondary);
+    }
+
+    .hero-text span {
+        color: var(--primary);
+    }
+
+    .hero-text h3 {
+        font-size: 20px;
+        margin: 15px 0;
+        color: #334155;
+    }
+
+    .hero-text p {
+        max-width: 520px;
+        margin-top: 20px;
+        font-size: 16px;
         color: #475569;
     }
-    h2 {
-        border-left: 5px solid #2563eb;
-        padding-left: 12px;
-        margin-top: 45px;
-        font-size: 22px;
-        color: #1e3a8a;
+
+    .hero-buttons {
+        margin-top: 30px;
     }
-    p {
-        margin: 10px 0;
-        font-size: 16px;
-    }
-    ul {
-        margin: 12px 0 12px 22px;
-    }
-    li {
-        margin-bottom: 6px;
-    }
-    .education-table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 15px;
-        font-size: 15px;
-    }
-    .education-table th,
-    .education-table td {
-        border: none;
-        padding: 14px 12px;
-    }
-    .education-table th {
-        background: #eff6ff;
-        color: #1e40af;
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 26px;
+        margin-right: 15px;
+        border-radius: 999px;
         font-weight: 600;
+        box-shadow: var(--shadow);
     }
-    .education-table tr:nth-child(even) {
-        background: #f8fafc;
+
+    .btn-primary {
+        background: var(--primary);
+        color: #fff;
     }
-    .linkedin-btn {
-        display: inline-block;
-        margin-top: 12px;
-        padding: 10px 18px;
+
+    .btn-secondary {
         background: #0a66c2;
-        color: #ffffff;
-        text-decoration: none;
-        border-radius: 8px;
-        font-weight: 600;
-        box-shadow: 0 6px 15px rgba(10,102,194,0.35);
+        color: #fff;
     }
-    .linkedin-btn:hover {
-        background: #084c94;
+
+    .btn:hover {
+        transform: translateY(-3px);
     }
-    footer {
-        margin-top: 50px;
-        padding-top: 20px;
-        border-top: 1px solid #e5e7eb;
-        font-size: 14px;
-        color: #64748b;
+
+    .hero-img {
+        position: relative;
+        display: flex;
+        justify-content: center;
+    }
+
+    .hero-img img {
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 8px solid var(--primary);
+        box-shadow: 0 30px 60px rgba(37,99,235,0.45);
+    }
+
+    /* --------------------------------------------------
+       SECTION COMMON
+    -------------------------------------------------- */
+    section {
+        padding: 90px 0;
+    }
+
+    .section-container {
+        max-width: 1100px;
+        margin: auto;
+        padding: 0 30px;
+    }
+
+    .section-title {
         text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+        font-size: 36px;
+        font-weight: 700;
+        color: var(--secondary);
+    }
+
+    .section-title p {
+        margin-top: 10px;
+        color: #64748b;
+    }
+
+    /* --------------------------------------------------
+       ABOUT
+    -------------------------------------------------- */
+    .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+
+    .about-card {
+        background: var(--card);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+    }
+
+    .about-card i {
+        font-size: 30px;
+        color: var(--primary);
+        margin-bottom: 15px;
+    }
+
+    /* --------------------------------------------------
+       RESEARCH
+    -------------------------------------------------- */
+    .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+    }
+
+    .tag {
+        padding: 14px 24px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        color: #fff;
+        font-weight: 500;
+        box-shadow: var(--shadow);
+    }
+
+    /* --------------------------------------------------
+       EDUCATION TIMELINE
+    -------------------------------------------------- */
+    .timeline {
+        position: relative;
+        margin-top: 40px;
+        padding-left: 40px;
+        border-left: 4px solid var(--primary);
+    }
+
+    .timeline-item {
+        margin-bottom: 40px;
+    }
+
+    .timeline-item h4 {
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .timeline-item span {
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    /* --------------------------------------------------
+       CONTACT
+    -------------------------------------------------- */
+    .contact-box {
+        max-width: 600px;
+        margin: auto;
+        background: var(--card);
+        padding: 50px;
+        border-radius: 25px;
+        box-shadow: var(--shadow);
+        text-align: center;
+    }
+
+    .contact-box i {
+        font-size: 26px;
+        color: var(--primary);
+        margin-bottom: 15px;
+    }
+
+    .contact-box a {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 14px 28px;
+        background: #0a66c2;
+        color: #fff;
+        border-radius: 999px;
+        font-weight: 600;
+    }
+
+    /* --------------------------------------------------
+       FOOTER
+    -------------------------------------------------- */
+    footer {
+        background: var(--secondary);
+        color: #cbd5f5;
+        padding: 30px 0;
+        text-align: center;
+    }
+
+    /* --------------------------------------------------
+       RESPONSIVE
+    -------------------------------------------------- */
+    @media (max-width: 900px) {
+        .hero-container {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+        .about-grid {
+            grid-template-columns: 1fr;
+        }
     }
 </style>
 
 </head>
-<body><div class="container"><div class="header">
-    <img src="profile.jpg" alt="Abhay Upadhyay">
-    <h1>Abhay Upadhyay</h1>
-    <p class="subtitle">M.Tech + Ph.D. Dual Degree Research Scholar</p>
-    <p>Indian Institute of Technology Mandi</p>
-    <div style="clear: both;"></div>
-</div>
-
-<h2>About</h2>
-<p>
-    Abhay Upadhyay is a research scholar enrolled in the M.Tech + Ph.D. dual degree program at the Indian Institute of
-    Technology Mandi. His research interests are focused on next-generation wireless systems, particularly 6G and
-    advanced communication technologies.
-</p>
-
-<h2>Research Interests</h2>
-<ul>
-    <li>6G Wireless Communication Systems</li>
-    <li>Next-Generation Communication Networks</li>
-    <li>Wireless Communication Technologies</li>
-</ul>
-
-<h2>Education</h2>
-<table class="education-table">
-    <tr>
-        <th>Degree</th>
-        <th>Institution</th>
-        <th>Duration</th>
-    </tr>
-    <tr>
-        <td>B.Tech</td>
-        <td>Punjab University</td>
-        <td>2021 – 2025</td>
-    </tr>
-    <tr>
-        <td>M.Tech + Ph.D. (Dual Degree)</td>
-        <td>Indian Institute of Technology Mandi</td>
-        <td>2026 – Present</td>
-    </tr>
-</table>
-
-<h2>Contact</h2>
-<p>Email: dd25016@students.iitmandi.ac.in</p>
-<a class="linkedin-btn" href="https://www.linkedin.com/in/abhay-upadhyay-22a1a7236/" target="_blank">🔗 LinkedIn Profile</a>
-
-<footer>
-    <p>© 2026 Abhay Upadhyay | IIT Mandi</p>
-</footer>
-
-</div></body>
-</html>
+<body><!-- ================= NAVBAR ================= --><nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">Abhay Upadhyay</div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#research">Research</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </div>
+</nav><!-- ================= HERO ================= --><section class="hero">
+    <div class="hero-container">
+        <div class="hero-text">
+            <h1>Abhay <span>Upadhyay</span></h1>
+            <h3>M.Tech + Ph.D. Dual Degree Research Scholar</h3>
+            <p>Research scholar at IIT Mandi working on next-generation wireless communication systems with a strong focus on 6G technologies.</p>
+            <div class="hero-buttons">
+                <a href="mailto:dd25016@students.iitmandi.ac.in" class="btn btn-primary"><i class="fa-solid fa-envelope"></i>Email</a>
+                <a href="https://www.linkedin.com/in/abhay-upadhyay-22a1a7236/" target="_blank" class="btn btn-secondary"><i class="fa-brands fa-linkedin"></i>LinkedIn</a>
+            </div>
+        </div>
+        <div class="hero-img">
+            <img src="profile.jpg" alt="Abhay Upadhyay">
+        </div>
+    </div>
+</section><!-- ================= ABOUT ================= --><section id="about">
+    <div class="section-container">
+        <div class="section-title">
+            <h2>About Me</h2>
+            <p>Academic background & research orientation</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-card">
+                <i class="fa-solid fa-user-graduate"></i>
+                <p>I am pursuing an M.Tech + Ph.D. dual degree at IIT Mandi after completing my B.Tech from Punjab University.</p>
+            </div>
+            <div class="about-card">
+                <i class="fa-solid fa-microchip"></i>
+                <p>My primary interest lies in 6G wireless communication and future communication networks.</p>
+            </div>
+        </div>
+    </div>
+</section><!-- ================= RESEARCH ================= --><section id="research">
+    <div class="section-container">
+        <div class="section-title">
+            <h2>Research Interests</h2>
+            <p>Core technical focus areas</p>
+        </div>
+        <div class="tags">
+            <div class="tag">6G Wireless Communication</div>
+            <div class="tag">Next-Generation Networks</div>
+            <div class="tag">Advanced Communication Systems</div>
+        </div>
+    </div>
+</section><!-- ================= EDUCATION ================= --><section id="education">
+    <div class="section-container">
+        <div class="section-title">
+            <h2>Education</h2>
+            <p>Academic timeline</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h4>M.Tech + Ph.D. (Dual Degree) – IIT Mandi</h4>
+                <span>2026 – Present</span>
+            </div>
+            <div class="timeline-item">
+                <h4>B.Tech – Punjab University</h4>
+                <span>2021 – 2025</span>
+            </div>
+        </div>
+    </div>
+</section><!-- ================= CONTACT ================= --><section id="contact">
+    <div class="section-container">
+        <div class="section-title">
+            <h2>Contact</h2>
+            <p>Let’s connect</p>
+        </div>
+        <div class="contact-box">
+            <i class="fa-solid fa-envelope"></i>
+            <p>dd25016@students.iitmandi.ac.in</p>
+            <a href="https://www.linkedin.com/in/abhay-upadhyay-22a1a7236/" target="_blank"><i class="fa-brands fa-linkedin"></i> Connect on LinkedIn</a>
+        </div>
+    </div>
+</section><!-- ================= FOOTER ================= --><footer>
+    © 2026 Abhay Upadhyay | IIT Mandi
+</footer></body>
+     </html>
